@@ -43,3 +43,6 @@ next-env.d.ts
 # private / local-only material (real bill photo, generated outputs)
 /extra/
 /output/
+
+# local prototype database
+/.data/

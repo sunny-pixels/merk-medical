@@ -4,7 +4,7 @@ import { ArrowRight, FileText, Search, ShoppingCart } from "lucide-react";
 const STEPS = [
   { icon: Search, title: "Search", text: "Find any medicine by brand, generic name, composition or manufacturer — with instant suggestions." },
   { icon: ShoppingCart, title: "Add to cart", text: "Add packs straight from search or the catalogue. Quantities, discounts and GST update live." },
-  { icon: FileText, title: "Generate bill", text: "Enter shop details once and get a professional A4 invoice to preview, print or download as PDF." },
+  { icon: FileText, title: "Place order & track", text: "Place the order in one tap. Merk Medical confirms rates, bills it and you track it live until delivery." },
 ];
 
 export function HowItWorks() {
@@ -14,7 +14,7 @@ export function HowItWorks() {
       <div className="container-page relative">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.16em] text-medteal uppercase">How it works</p>
-          <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-[2rem]">From search to a finished bill — without re-typing a single line.</h2>
+          <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-[2rem]">From search to a confirmed, billed order — without a single phone call.</h2>
           <p className="mt-3 text-white/65">
             No more keying medicine names, rates and discounts into billing software one by one.
           </p>

@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans, Roboto_Condensed } from "next/font/google";
 import { CartProvider } from "@/context/CartContext";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { CartDrawer } from "@/components/cart/CartDrawer";
+import { SessionProvider } from "@/context/SessionContext";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -29,13 +27,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable} ${billFont.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <CartProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CartDrawer />
-          <Toaster theme="light" position="bottom-right" richColors={false} closeButton />
-        </CartProvider>
+        <SessionProvider>
+          <CartProvider>
+            {children}
+            <Toaster theme="light" position="bottom-right" richColors={false} closeButton />
+          </CartProvider>
+        </SessionProvider>
       </body>
     </html>
   );

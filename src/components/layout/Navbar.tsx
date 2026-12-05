@@ -2,30 +2,43 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
-import { Menu, Receipt, ShoppingCart } from "lucide-react";
+import { Suspense, useState } from "react";
+import { Menu, ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatINR } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { MedicineSearch } from "@/components/medicines/MedicineSearch";
 import { Logo } from "./Logo";
+import { AccountMenu } from "./AccountMenu";
 
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/medicines", label: "Medicines" },
   { href: "/#categories", label: "Categories" },
-  { href: "/cart", label: "Billing" },
+  { href: "/account/orders", label: "My orders" },
 ];
 
 export function Navbar() {
-  const pathname = usePathname();
+  return (
+    <Suspense fallback={<NavbarView pathname={null} />}>
+      <NavbarWithPath />
+    </Suspense>
+  );
+}
+
+function NavbarWithPath() {
+  return <NavbarView pathname={usePathname()} />;
+}
+
+/** pathname is null while it streams in on dynamic routes (no active-link state yet). */
+function NavbarView({ pathname }: { pathname: string | null }) {
   const router = useRouter();
   const { count, totals, setDrawerOpen, hydrated } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const showSearch = pathname !== "/medicines";
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
+  const isActive = (href: string) => !!pathname && (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
 
   return (
     <header data-print="hide" className="sticky top-0 z-40">
@@ -96,12 +109,7 @@ export function Navbar() {
               <span className="num hidden sm:inline">{hydrated && count > 0 ? formatINR(totals.payable) : "Cart"}</span>
             </button>
 
-            <Link
-              href="/cart"
-              className="hidden h-10 items-center gap-2 rounded-lg bg-navy px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-700 sm:flex"
-            >
-              <Receipt className="size-4" /> Generate bill
-            </Link>
+            <AccountMenu />
           </div>
         </div>
       </div>

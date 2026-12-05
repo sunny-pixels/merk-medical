@@ -39,7 +39,7 @@ export function CartDrawer() {
                 {totals.roundOff !== 0 && <Row label="Round off" value={formatINR(totals.roundOff)} />}
               </dl>
               <div className="mt-3 flex items-baseline justify-between border-t border-line pt-3">
-                <span className="text-sm font-semibold text-ink">Payable</span>
+                <span className="text-sm font-semibold text-ink">Estimated total</span>
                 <span className="num font-heading text-2xl font-extrabold text-navy">{formatINR(totals.payable)}</span>
               </div>
               <Link
@@ -47,7 +47,7 @@ export function CartDrawer() {
                 onClick={close}
                 className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-navy text-sm font-semibold text-white transition-colors hover:bg-navy-700"
               >
-                <Receipt className="size-4" /> Review & generate bill <ArrowRight className="size-4" />
+                <Receipt className="size-4" /> Review & place order <ArrowRight className="size-4" />
               </Link>
               <button type="button" onClick={close} className="mt-2 h-10 w-full rounded-lg text-sm font-semibold text-brand hover:bg-white">
                 Continue shopping

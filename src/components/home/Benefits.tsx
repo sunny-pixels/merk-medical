@@ -5,7 +5,7 @@ import { SectionHeading } from "./CategorySection";
 const BENEFITS = [
   { icon: BadgePercent, title: "Wholesale rates up front", text: "See MRP, wholesale rate, discount % and trade schemes on every product before you add it." },
   { icon: CalendarClock, title: "Batch & expiry visibility", text: "Each invoice line carries batch and expiry fields, ready for your records." },
-  { icon: Printer, title: "Print-ready invoices", text: "A dedicated A4 layout for printing and a clean PDF download — not a page screenshot." },
+  { icon: Printer, title: "Proper Merk Medical bill", text: "Every confirmed order is billed on the Merk Medical Agency format and delivered with a printed bill." },
   { icon: Boxes, title: "Built for bulk", text: "Type quantities directly, switch to a dense list view and reorder fast-moving items in seconds." },
   { icon: Keyboard, title: "Keyboard-fast search", text: "Press / to search, use arrow keys to pick a result and add it without touching the mouse." },
   { icon: RotateCcw, title: "Your order is saved", text: "The cart and shop details persist on this device, so a refresh never loses your work." },
@@ -33,14 +33,14 @@ export function Benefits() {
         <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-medteal/20 bg-mint px-6 py-8 sm:px-10 md:flex-row md:items-center">
           <div>
             <h3 className="text-2xl font-extrabold">Ready to place your next order?</h3>
-            <p className="mt-1 text-subtle">Build your cart now and generate a professional bill when you’re done.</p>
+            <p className="mt-1 text-subtle">Build your cart, place the order and follow it live until it reaches your shop.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/medicines" className="inline-flex h-11 items-center rounded-lg bg-navy px-5 text-sm font-semibold text-white hover:bg-navy-700">
               Explore Medicines
             </Link>
-            <Link href="/cart" className="inline-flex h-11 items-center rounded-lg border border-navy/15 bg-white px-5 text-sm font-semibold text-navy hover:bg-canvas">
-              Go to billing
+            <Link href="/account/orders" className="inline-flex h-11 items-center rounded-lg border border-navy/15 bg-white px-5 text-sm font-semibold text-navy hover:bg-canvas">
+              Track my orders
             </Link>
           </div>
         </div>

@@ -3,7 +3,6 @@
 import { Building2, CheckCircle2 } from "lucide-react";
 import type { CustomerDetails as Customer } from "@/types/invoice";
 import type { CustomerErrors } from "@/lib/validation";
-import { customerStore } from "@/lib/stores";
 import { cn } from "@/lib/utils";
 
 const FIELDS: {
@@ -30,26 +29,39 @@ const FIELDS: {
 
 export function CustomerDetailsForm({
   value,
+  onChange,
   errors,
   showErrors,
+  hideFields = [],
+  title = "Party details",
+  subtitle = "Printed on the bill",
+  bare = false,
 }: {
   value: Customer;
+  onChange: (next: Customer) => void;
   errors: CustomerErrors;
   showErrors: boolean;
+  hideFields?: (keyof Customer)[];
+  title?: string;
+  subtitle?: string;
+  /** Render only the fields (no card chrome) */
+  bare?: boolean;
 }) {
-  const update = (key: keyof Customer, v: string) => customerStore.set((prev) => ({ ...prev, [key]: v }));
+  const update = (key: keyof Customer, v: string) => onChange({ ...value, [key]: v });
   const complete = Object.keys(errors).length === 0;
+  const fields = FIELDS.filter((f) => !hideFields.includes(f.key));
 
   return (
-    <section id="customer-details" className="scroll-mt-28 rounded-xl border border-line bg-white shadow-card">
+    <section id={bare ? undefined : "customer-details"} className={bare ? undefined : "scroll-mt-28 rounded-xl border border-line bg-white shadow-card"}>
+      {!bare && (
       <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
         <div className="flex items-center gap-3">
           <span className="flex size-9 items-center justify-center rounded-lg bg-brand-soft text-brand">
             <Building2 className="size-4.5" />
           </span>
           <div>
-            <h2 className="text-base font-bold">Party details</h2>
-            <p className="text-xs text-subtle">Printed on the bill · saved on this device</p>
+            <h2 className="text-base font-bold">{title}</h2>
+            <p className="text-xs text-subtle">{subtitle}</p>
           </div>
         </div>
         {complete && (
@@ -58,8 +70,9 @@ export function CustomerDetailsForm({
           </span>
         )}
       </header>
-      <div className="grid gap-x-4 gap-y-4 p-5 sm:grid-cols-2">
-        {FIELDS.map((f) => {
+      )}
+      <div className={cn("grid gap-x-4 gap-y-4 sm:grid-cols-2", !bare && "p-5")}>
+        {fields.map((f) => {
           const err = showErrors ? errors[f.key] : undefined;
           const id = `cust-${f.key}`;
           const common = {

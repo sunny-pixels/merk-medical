@@ -74,7 +74,7 @@ export function Hero() {
             {[
               { icon: Zap, title: "Bill in minutes", text: "Search → cart → invoice" },
               { icon: CalendarClock, title: "Batch & expiry", text: "On every invoice line" },
-              { icon: FileCheck2, title: "GST slab-wise", text: "A4 print & PDF ready" },
+              { icon: FileCheck2, title: "Live tracking", text: "Placed to delivered" },
             ].map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex items-start gap-2.5">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
@@ -97,7 +97,7 @@ export function Hero() {
                 <p className="text-[11px] font-semibold tracking-wider text-subtle uppercase">Current order</p>
                 <p className="font-heading text-lg font-bold text-navy">City Care Pharmacy</p>
               </div>
-              <span className="rounded-md bg-success-soft px-2 py-1 text-[11px] font-semibold text-success">4 items · ready to bill</span>
+              <span className="rounded-md bg-success-soft px-2 py-1 text-[11px] font-semibold text-success">4 items · ready to order</span>
             </div>
             <ul className="mt-4 divide-y divide-line">
               {sample.lines.map((l) => (
@@ -136,8 +136,8 @@ export function Hero() {
                 <FileCheck2 className="size-4.5" />
               </span>
               <div>
-                <p className="text-sm font-bold text-navy">Invoice generated</p>
-                <p className="num text-[11px] text-subtle">MM/26-27/04812 · A4 PDF</p>
+                <p className="text-sm font-bold text-navy">Order confirmed</p>
+                <p className="num text-[11px] text-subtle">ORD-1004 · Bill S1205 ready</p>
               </div>
             </div>
             <div className="mt-3 space-y-1.5">

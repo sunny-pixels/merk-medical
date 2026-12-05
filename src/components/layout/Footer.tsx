@@ -19,7 +19,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link className="hover:text-white" href="/medicines">Medicine catalogue</Link></li>
             <li><Link className="hover:text-white" href="/medicines?view=list">Quick order list</Link></li>
-            <li><Link className="hover:text-white" href="/cart">Cart & billing</Link></li>
+            <li><Link className="hover:text-white" href="/account/orders">My orders</Link></li>
             <li><Link className="hover:text-white" href="/medicines?sort=discount">Best discounts</Link></li>
           </ul>
         </div>

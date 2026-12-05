@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import type { CartLine } from "@/types/cart";
 import type { InvoiceTotals } from "@/types/invoice";
 import { MEDICINE_MAP } from "@/data/medicines";
-import { cartStore, invoiceMetaStore } from "@/lib/stores";
+import { cartStore } from "@/lib/stores";
 import { BILLING_CONFIG, calculateInvoice, clampQty } from "@/lib/calculations";
 import { useHydrated, useStore } from "@/hooks/use-store";
 
@@ -100,7 +100,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clear = useCallback(() => {
     cartStore.reset();
-    invoiceMetaStore.reset();
   }, []);
 
   const value = useMemo<CartContextValue>(
