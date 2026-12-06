@@ -71,6 +71,7 @@ function NavbarView({ pathname }: { pathname: string | null }) {
               <Link
                 key={l.href}
                 href={l.href}
+                prefetch={l.href.startsWith("/account") ? false : undefined}
                 className={cn(
                   "relative rounded-md px-3 py-2 text-sm font-medium transition-colors",
                   isActive(l.href) ? "text-navy" : "text-subtle hover:text-navy",
@@ -132,6 +133,7 @@ function NavbarView({ pathname }: { pathname: string | null }) {
               <Link
                 key={l.href}
                 href={l.href}
+                prefetch={l.href.startsWith("/account") ? false : undefined}
                 onClick={() => setMenuOpen(false)}
                 className={cn(
                   "rounded-lg px-3 py-3 text-[15px] font-medium",

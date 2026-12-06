@@ -1,21 +1,19 @@
-import { requireUser, toPublicUser } from "@/server/auth";
-import { writeDb } from "@/server/db";
-import { sanitizeProfile } from "@/server/orders";
+import { requireUser, saveProfile, getCurrentUser } from "@/server/auth";
+import { sanitizeCustomer } from "@/server/orders";
+import { validateCustomer } from "@/lib/validation";
+import { EMPTY_CUSTOMER } from "@/lib/stores";
 import { errorResponse, HttpError } from "@/server/errors";
 
+/** Create or update the signed-in customer's shop details. */
 export async function PATCH(req: Request) {
   try {
     const { user } = await requireUser("customer");
-    const body = await req.json().catch(() => null);
-    const updated = await writeDb((db) => {
-      const u = db.users.find((x) => x.id === user.id);
-      if (!u || !u.profile) throw new HttpError(404, "Account not found");
-      u.profile = sanitizeProfile(body, u.profile);
-      if (!u.profile.shopName.trim()) throw new HttpError(400, "Shop name is required");
-      u.name = u.profile.shopName;
-      return u;
-    });
-    return Response.json({ user: toPublicUser(updated) });
+    const details = sanitizeCustomer(await req.json().catch(() => null), user.profile ?? EMPTY_CUSTOMER);
+    const errors = validateCustomer({ ...details, previousBalance: "" });
+    const first = Object.values(errors)[0];
+    if (first) throw new HttpError(400, first);
+    await saveProfile(user.id, details);
+    return Response.json({ user: await getCurrentUser() });
   } catch (err) {
     return errorResponse(err);
   }

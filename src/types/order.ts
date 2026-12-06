@@ -46,6 +46,8 @@ export interface PublicUser {
   email: string;
   role: Role;
   name: string;
+  image?: string | null;
+  /** Customer shop details; undefined until onboarding is completed */
   profile?: CustomerDetails;
 }
 

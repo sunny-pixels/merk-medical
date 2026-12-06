@@ -29,9 +29,10 @@ export function PlaceOrderView() {
   const [confirmClear, setConfirmClear] = useState(false);
 
   const isCustomer = user?.role === "customer";
+  const canOrder = isCustomer && !!user.profile;
 
   const placeOrder = async () => {
-    if (!isCustomer) return;
+    if (!canOrder) return;
     setPlacing(true);
     try {
       const { order } = await api<{ order: Order }>("/api/orders", {
@@ -92,6 +93,19 @@ export function PlaceOrderView() {
                 <div className="h-24 animate-pulse rounded-lg bg-muted" />
               ) : isCustomer && user.profile ? (
                 <ProfileEditor user={user} onSaved={setUser} />
+              ) : isCustomer ? (
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-warning-soft p-4">
+                  <div>
+                    <p className="font-semibold text-navy">Add your shop details</p>
+                    <p className="text-sm text-subtle">Needed once — they’re printed on your bills.</p>
+                  </div>
+                  <Link
+                    href="/onboarding?next=/cart"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-navy px-4 text-sm font-semibold text-white hover:bg-navy-700"
+                  >
+                    <Store className="size-4" /> Add shop details
+                  </Link>
+                </div>
               ) : user?.role === "admin" ? (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-canvas p-4 text-sm">
                   <p className="text-ink">
@@ -163,14 +177,14 @@ export function PlaceOrderView() {
               <button
                 type="button"
                 onClick={placeOrder}
-                disabled={!isCustomer || placing}
+                disabled={!canOrder || placing}
                 className={cn(
                   "flex h-12 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors",
-                  isCustomer ? "bg-navy text-white hover:bg-navy-700" : "cursor-not-allowed bg-muted text-subtle",
+                  canOrder ? "bg-navy text-white hover:bg-navy-700" : "cursor-not-allowed bg-muted text-subtle",
                 )}
               >
                 {placing ? <Loader2 className="size-4 animate-spin" /> : <SendHorizonal className="size-4" />}
-                {isCustomer ? "Place order" : "Sign in to place order"}
+                {canOrder ? "Place order" : isCustomer ? "Add shop details to order" : "Sign in to place order"}
               </button>
               <button
                 type="button"

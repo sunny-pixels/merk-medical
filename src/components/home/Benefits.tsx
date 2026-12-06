@@ -39,7 +39,7 @@ export function Benefits() {
             <Link href="/medicines" className="inline-flex h-11 items-center rounded-lg bg-navy px-5 text-sm font-semibold text-white hover:bg-navy-700">
               Explore Medicines
             </Link>
-            <Link href="/account/orders" className="inline-flex h-11 items-center rounded-lg border border-navy/15 bg-white px-5 text-sm font-semibold text-navy hover:bg-canvas">
+            <Link href="/account/orders" prefetch={false} className="inline-flex h-11 items-center rounded-lg border border-navy/15 bg-white px-5 text-sm font-semibold text-navy hover:bg-canvas">
               Track my orders
             </Link>
           </div>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, LayoutDashboard, LogIn, LogOut, Package } from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogIn, LogOut, Package, Store } from "lucide-react";
 import { useSession } from "@/context/SessionContext";
 import { cn } from "@/lib/utils";
 
@@ -56,7 +56,7 @@ export function AccountMenu() {
         <span className={cn("flex size-7 items-center justify-center rounded-md text-[11px] font-bold", admin ? "bg-navy text-white" : "bg-mint text-medteal-dark")}>
           {initials(user.name)}
         </span>
-        <span className="hidden max-w-36 truncate lg:inline">{user.name}</span>
+        <span className="hidden max-w-36 truncate lg:inline">{user.profile?.shopName ?? user.name}</span>
         <ChevronDown className={cn("size-4 text-subtle transition-transform", open && "rotate-180")} />
       </button>
       {open && (
@@ -75,6 +75,16 @@ export function AccountMenu() {
               {admin ? <LayoutDashboard className="size-4 text-subtle" /> : <Package className="size-4 text-subtle" />}
               {admin ? "Admin panel" : "My orders"}
             </Link>
+            {!admin && (
+              <Link
+                role="menuitem"
+                href={user.profile ? "/account/profile" : "/onboarding"}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-ink hover:bg-canvas"
+              >
+                <Store className="size-4 text-subtle" /> {user.profile ? "Shop profile" : "Complete shop details"}
+              </Link>
+            )}
             <button
               role="menuitem"
               type="button"
